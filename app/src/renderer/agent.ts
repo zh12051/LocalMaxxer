@@ -98,9 +98,12 @@ const shapeOf = (s: Step): string => [s.status, s.kind, s.name, s.path ?? '', s.
 
 export function patchToolRow(row: HTMLElement, s: Step): boolean {
   if (rowStep.get(row) !== s || rowShape.get(row) !== shapeOf(s)) return false;
-  const title = row.querySelector(':scope > .tool-head > .tool-title');
+  const title = row.querySelector<HTMLElement>(':scope > .tool-head > .tool-title');
   const t = titleOf(s);
-  if (title && title.textContent !== t) title.textContent = t;
+  if (title && title.dataset.lmxZhSrc !== t) {
+    title.dataset.lmxZhSrc = t;
+    title.textContent = t;
+  }
   if (s.status === 'prep') {
     const { text, lines } = liveCode(s.live ?? '');
     rowText.set(row, text);
@@ -289,8 +292,11 @@ export function patchToolGroup(box: HTMLElement, ss: Step[], on: ToolHandlers): 
   const head = box.querySelector<HTMLElement>(':scope > .tg-head');
   const body = box.querySelector<HTMLElement>(':scope > .tg-body');
   if (!head || !body) return false;
-  const title = head.querySelector('.tool-title');
-  if (title && title.textContent !== look.title) title.textContent = look.title;
+  const title = head.querySelector<HTMLElement>('.tool-title');
+  if (title && title.dataset.lmxZhSrc !== look.title) {
+    title.dataset.lmxZhSrc = look.title;
+    title.textContent = look.title;
+  }
   if (look.delta !== prev.delta) {
     head.querySelector('.tool-delta')?.remove();
     const d = deltaEl(look.delta);
